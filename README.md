@@ -1,4 +1,6 @@
-# Three floors, three mesh units, and why it did not just work
+# How a villa's Wi-Fi got 10 times faster in two days
+
+Three floors, three mesh units, and why it did not just work.
 
 A three-floor villa with gigabit fibre and three Wi-Fi 7 mesh units had 79 Mbps
 one wall away from the router, and two of the three units were not connected
