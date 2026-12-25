@@ -34,13 +34,40 @@ house. Measured from a laptop on Wi-Fi, December 2026.
 | Phone, Speedtest app | 65 down, 75 up (evening before the work, spot in the house not noted) | 713 down, 587 up (top floor) |
 | Told when a unit drops | never | phone alert within about two minutes |
 
-The laptop figures are single-connection downloads, which read lower than a
-multi-connection test such as Speedtest. That is why the phone shows more on
-the top floor than the laptop does. Compare like with like: laptop before
-against laptop after, phone against phone.
+How each figure was taken is described under
+[Equipment and how it was measured](#equipment-and-how-it-was-measured). The
+short version: compare laptop with laptop and phone with phone, because the
+tools count differently.
 
 Not measured: the second floor with a laptop, and the far-corner phone test
 after the second floor unit came online.
+
+## Equipment and how it was measured
+
+**Equipment**
+
+| Part | What |
+|---|---|
+| Line | Fibre, 1000/1000 Mbps, through the network operator's fibre box |
+| Mesh | Three ASUS ZenWiFi BT8 (Wi-Fi 7, three bands: 2.4, 5 and 6 GHz) |
+| Main unit firmware | 3.0.0.6.102_58601 (the two other units: 3.0.0.6.102_58816) |
+| Test laptop | MacBook Pro with Wi-Fi 7, on the 6 GHz band at 160 MHz when near a unit |
+| Test phone | iPhone 12 with the Speedtest app |
+
+**Measurements**
+
+| What | How |
+|---|---|
+| Laptop speed, top floor | `curl` download of 90 MB and upload of 40 MB against Cloudflare's speed test server, one connection, best of three |
+| Laptop speed, ground floor (79 and 580 to 670 Mbps) | The scan script of day one, which ran Apple's `networkQuality` and a 50 MB download. The notes do not say which of the two each figure came from |
+| Phone speed | Speedtest app, several connections at once |
+| Response time and loss | `ping`, 20 to 40 packets, to each unit and to 1.1.1.1 |
+| Signal and link rate of the laptop | macOS `system_profiler` (band, channel width, dBm, Mbps) |
+| Link between the units | The router's own mesh page: band, signal in dBm and its rating |
+
+A one-connection download reads lower than a several-connection test on the
+same link. That is why the phone shows 713 Mbps on the top floor where the
+laptop shows 390 to 470. Every test was run with any VPN switched off.
 
 ## What was wrong
 
