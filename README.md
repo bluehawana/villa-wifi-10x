@@ -97,9 +97,8 @@ screen.
    2.4 GHz so phones stay off it.
 4. **Pair the units side by side,** from the router's web page only, with the
    phone app closed. The app and the web page cannot be used together.
-5. **Turn MLO off on the main unit.** On firmware 3.0.0.6.102_58601 a node will
-   not join while MLO is on. ASUS documents this in its support FAQ 1057798.
-   The unit that had failed all morning joined two minutes later.
+5. **Turn MLO off on the main unit.** This was the step that made the mesh
+   work at all. See [the section below](#the-one-switch-that-saved-the-day-mlo).
 6. **Move the units to their floors,** each one standing in the open.
 7. **Pin the top floor unit to the second floor unit** as its preferred
    partner. Its link went from "OK" at −77 dBm to "Great" at −68 dBm.
@@ -108,6 +107,49 @@ screen.
 9. **Add a watchdog.** A small script checks every unit once a minute and a
    server outside the home checks the line. A phone alert goes out when
    something stays down.
+
+## The one switch that saved the day: MLO
+
+Everything else on this page made the network better. This one made it work
+at all.
+
+**What MLO is.** Multi-Link Operation is a Wi-Fi 7 feature. A device normally
+talks to the router on one band at a time. With MLO it can use two or three
+bands at once as a single connection, which can make it faster and steadier.
+It is on by default on these units, and the units can also use it for the
+radio link between each other.
+
+**What went wrong.** On main-unit firmware 3.0.0.6.102_58601, the other units
+cannot hold or build their link to the main unit while MLO is on. ASUS
+describes the symptom in its support page: after the system has run for a
+while, the main unit shows its normal white light and a node blinks blue. That
+matches how this started: the house was left alone for ten weeks, and the upper
+units were blinking blue on return.
+
+It also explains why pairing kept failing. Reset, search, found, pairing starts,
+the counter climbs to about 20%, falls to 0%, "unable to add". Every attempt,
+whether from the phone app or the web page, with the units side by side.
+
+**What we did.** On the main unit: Wireless, MLO tab, switch MLO off. Nothing
+else. About two minutes later the unit that had failed all morning joined by
+itself, without a new pairing attempt. The third unit was added in one go.
+
+**What it costs.** Devices lose the option of a multi-band connection. They
+still connect on 6 GHz, 5 GHz or 2.4 GHz as before, and the speeds on this page
+were all measured with MLO off.
+
+**What we do not know.** ASUS's page gives the fix, not the cause. Its second
+fix is to update the main unit to 3.0.0.6.102_58816, which neither the router's
+update check nor the download page offered when this was written. Once that
+update can be installed, MLO goes back on, and we will see whether the units
+stay connected.
+
+**The lesson.** The newest feature was the one that broke the basics, and
+nothing on screen said so: the app showed the units as paired, and the wizard
+only said "unable to add". The answer was on the vendor's support site under
+the exact symptom and firmware number. Search for those two things first.
+
+Source: [ASUS FAQ 1057798](https://www.asus.com/support/faq/1057798/).
 
 ## Tips
 
