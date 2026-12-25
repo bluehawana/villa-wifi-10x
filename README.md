@@ -13,6 +13,10 @@ This page is a summary of a private project: what was wrong, what fixed it,
 and what we would tell someone in the same situation. The house is described
 only in general terms.
 
+The units here are ASUS, but most of what went wrong would go wrong the same
+way with any brand. If yours is a different make, start with
+[the checklist for any mesh](#the-checklist-for-any-mesh-any-brand).
+
 ![Before: one unit working, two not connected](docs/before.svg)
 
 ![After: one unit per floor, linked in a chain](docs/after.svg)
@@ -43,6 +47,61 @@ tools count differently.
 
 Not measured: the second floor with a laptop, and the far-corner phone test
 after the second floor unit came online.
+
+## The checklist for any mesh, any brand
+
+Ten checks, in the order that paid off here. None of them needs ASUS
+equipment. The words in brackets are what other makers tend to call the same
+thing in their apps.
+
+1. **Measure before you touch anything.** Run a speed test in every room that
+   matters and write the numbers down. Without them you cannot tell a fix from
+   a coincidence.
+2. **Count the units that really work.** The app listing a unit is not proof.
+   A unit is working when devices near it connect through it and it answers on
+   the network. Here two of three were listed and dead.
+3. **Check the width of the 5 GHz band** (channel width, bandwidth). At 20 MHz
+   every device is capped near 100 Mbps however strong the signal. 80 MHz is
+   the normal setting.
+4. **Use one network name for all bands** (band steering, Smart Connect).
+   With a name per band, phones and laptops stay on whichever they joined
+   first, often the slowest.
+5. **Keep smart-home gadgets on their own 2.4 GHz network,** and phones and
+   laptops off it.
+6. **Place one unit per floor, roughly above each other, in the open.** Not in
+   a cabinet, not behind a TV, not under a table. A unit hidden for looks costs
+   speed; here a closed utility room cost about a quarter.
+7. **Look at how the units link to each other** (topology, backhaul). Each
+   unit should link to the nearest one, not skip a floor. If the app lets you
+   choose a unit's partner, choose it. Do not trust it to stay right after a
+   restart.
+8. **Use a cable between units wherever you can** (wired backhaul, Ethernet
+   backhaul). Every radio hop between units costs roughly half the speed. And
+   check where wall outlets really end: they only help if the other end is in
+   your own router, not in the provider's box.
+9. **When pairing fails for no reason, suspect the newest feature.** Switch off
+   the latest additions (here it was MLO, a Wi-Fi 7 feature), pair the units
+   side by side, and search the maker's support site for the exact symptom and
+   firmware number.
+10. **Test what your household actually uses after every change.** A streaming
+    app that will not play tells you more than a perfect score on a test page.
+
+Then, once it works: get told when it stops. A script that checks each unit
+every minute and sends a phone alert costs nothing and saves the "is it just
+me?" conversation.
+
+**What on this page is ASUS-specific**
+
+| Specific to these units | The general point |
+|---|---|
+| MLO must be off on firmware 3.0.0.6.102_58601 | New features can break the basics; look up your firmware's known issues |
+| Light colours: blue, white, yellow, red | Learn what your units' lights mean before you need to |
+| Menu names: AiMesh, Smart Connect, Preferred WiFi Uplink AP, Roaming Assistant | Every maker has these under other names |
+| The phone app and web page cannot be used together | Use one way of managing the system at a time |
+
+The [health check script](#the-health-check-script) does not care about the
+brand. It measures from the computer it runs on, and you can tell it your
+units' addresses.
 
 ## Equipment and how it was measured
 
