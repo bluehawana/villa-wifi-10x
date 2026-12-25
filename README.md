@@ -103,8 +103,8 @@ screen.
 6. **Move the units to their floors,** each one standing in the open.
 7. **Pin the top floor unit to the second floor unit** as its preferred
    partner. Its link went from "OK" at −77 dBm to "Great" at −68 dBm.
-8. **Turn on roaming help** (802.11k/v), so the mesh can point a device to a
-   nearer unit.
+8. **Turn on roaming help** (ASUS calls it WiFi Agile Multiband; Roaming
+   Assistant was already on), so the mesh can point a device to a nearer unit.
 9. **Add a watchdog.** A small script checks every unit once a minute and a
    server outside the home checks the line. A phone alert goes out when
    something stays down.
@@ -128,7 +128,8 @@ screen.
 - Do not trust the progress bar or the app. Read the mesh list and test each
   unit directly.
 - Learn the lights on your units. Here: solid blue is ready to be added,
-  flashing blue is searching, white is online.
+  flashing blue is searching, white is online. ASUS adds: yellow means a weak
+  link between units, red means no internet or a unit cut off.
 - A wall outlet only helps if its other end is plugged into your router.
 - After any Wi-Fi setting change the units drop for a minute or two and come
   back. Wait before concluding something broke.
@@ -229,6 +230,33 @@ Where it was wrong, and how that was caught:
 The pattern that held: the AI is fast at measuring, reading and trying, and a
 person on site is still needed to say what the lights show, move the hardware
 and notice when a result does not match the room.
+
+## Resources
+
+What we read, and what each one was used for.
+
+**ASUS support pages**
+
+| Page | Used for |
+|---|---|
+| [FAQ 1057798: BT8 node blinking blue while the router shows white](https://www.asus.com/support/faq/1057798/) | The fix that ended the pairing failures: turn MLO off on firmware 3.0.0.6.102_58601 |
+| [FAQ 1035087: Set up an AiMesh system from the web page](https://www.asus.com/support/faq/1035087/) | The pairing steps: units 1 to 3 metres apart, reset the node, search from the main unit |
+| [FAQ 1035130: Why can I not find any AiMesh node?](https://www.asus.com/support/faq/1035130/) | Checklist when the search finds nothing. Note that it asks for WPS to be on during the search |
+| [FAQ 1047005: Assign a preferred uplink AP](https://www.asus.com/support/faq/1047005/) | Pinning the top floor unit to the unit one floor below |
+| [FAQ 1044184: Ethernet Backhaul Mode and Backhaul Connection Priority](https://www.asus.com/support/faq/1044184/) | Why Ethernet Backhaul Mode must stay off when any unit is wireless |
+| [FAQ 1044577: ZenWiFi status from the light colour](https://www.asus.com/support/faq/1044577/) | What each light colour means |
+| [FAQ 1036730: Roaming Assistant](https://www.asus.com/support/faq/1036730/) and [FAQ 1042471: Wi-Fi Agile Multiband](https://www.asus.com/support/faq/1042471/) | The two settings that help a device move to a nearer unit |
+| [ZenWiFi BT8 firmware downloads](https://www.asus.com/supportonly/zenwifi%20bt8/helpdesk_bios/) | Checking whether a newer firmware exists than the router offers by itself |
+| [ZenWiFi BT8 user guide (PDF)](https://dlcdnets.asus.com/pub/ASUS/wireless/BT8/E24422_ZenWiFi_BT8_UM_WEB.pdf) | Ports, buttons and lights |
+
+**Tools and services**
+
+| What | Used for |
+|---|---|
+| [Speedtest](https://www.speedtest.net/) | Phone speed tests and their history |
+| [Cloudflare speed test](https://speed.cloudflare.com/) | The server the laptop download and upload tests ran against |
+| [ntfy](https://ntfy.sh/) | Free phone alerts from the watchdog, no account needed |
+| [Hurricane Electric tunnel broker](https://tunnelbroker.net/) and [test-ipv6.com](https://test-ipv6.com/) | The IPv6 tunnel that was tried and switched off again |
 
 ## Still open
 
