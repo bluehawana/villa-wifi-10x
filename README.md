@@ -179,13 +179,58 @@ Source: [ASUS FAQ 1057798](https://www.asus.com/support/faq/1057798/).
   moving things.
 - Keep a diary. Half of day two's fixes came from day one's notes.
 
-## One thing that made it worse
+## What we tried and took out again: IPv6
 
-To reach some IPv6-only services we turned on an IPv6 tunnel (Hurricane
-Electric). It worked technically, and then HBO Max and Netflix refused to play
-on the TV box. Streaming services read tunnel addresses as a VPN or a foreign
-country. IPv6 is off again until the provider delivers it directly. If your
-streaming breaks right after you enable a tunnel, this is why.
+Not every step was a step forward. This one cost most of an afternoon, and
+at the end of it everything we had set up was removed.
+
+**Why we wanted it.** Some services we use are reachable only over IPv6, and
+the internet provider does not deliver IPv6 on this fibre network.
+
+**What we built.** A free IPv6 tunnel from Hurricane Electric, set up on the
+main unit.
+
+1. An old tunnel from years ago still existed. It ended on another continent,
+   163 ms away, and would have slowed everything. We did not use it.
+2. We created a new tunnel to the nearest endpoint, 17 ms away, and set the
+   router to use it. It came up on the first try.
+3. [test-ipv6.com](https://test-ipv6.com/) gave 10 out of 10. On paper, done.
+
+**What it cost, measured.** Downloads over IPv6 were about a third slower than
+over IPv4, and the addresses showed up as located in the United States.
+
+**Where it broke.** That evening HBO Max would not open on a phone or on the
+TV box, and Netflix would not play. The streaming servers answered normally
+over IPv4 from a laptop. The difference was the tunnel: these services also
+have IPv6 addresses, devices prefer IPv6 when they have it, and streaming
+services tend to treat tunnel addresses as a VPN or a foreign country.
+
+**What we tried before giving up.**
+
+- Giving IPv6 only to the one device that needed it, by switching off the
+  router's automatic IPv6 hand-out. That does not work when the device is a TV
+  box with no place to type an address by hand, and the same box runs the
+  streaming apps.
+- Switching the hand-out back on and testing each service one by one.
+
+**What we did in the end.** IPv6 off on the router, completely. HBO Max worked
+again within minutes. The TV box kept failing to play video until it had been
+restarted twice, because it was still holding on to its old IPv6 settings.
+
+**What we learned.**
+
+- A perfect score on a test page is not the test. Play the things your
+  household actually watches before you keep a change.
+- A tunnel gives you reach, not speed, and it changes where services think
+  you are.
+- IPv6 from the provider itself avoids all of this. That is the plan for the
+  next contract, not another tunnel.
+- After removing IPv6, restart the devices that had it. Some keep trying the
+  old path.
+
+Rome was not built in a day. The table at the top shows two days of work;
+this section is the part of those two days that ended back where it started,
+with one thing gained: we know why.
 
 ## The health check script
 
