@@ -1,0 +1,214 @@
+# Three floors, three mesh units, and why it did not just work
+
+A three-floor villa with gigabit fibre and three Wi-Fi 7 mesh units had 79 Mbps
+one wall away from the router, and two of the three units were not connected
+at all. Two days of measuring and fixing, done step by step with an AI coding
+assistant, brought it to 580 to 670 Mbps on the ground floor and 390 to 470
+Mbps on the top floor. A phone that measured 65 Mbps the evening before the
+work started measured 713 Mbps on the top floor two days later.
+
+This page is a summary of a private project: what was wrong, what fixed it,
+and what we would tell someone in the same situation. The house is described
+only in general terms.
+
+![Before: one unit working, two not connected](docs/before.svg)
+
+![After: one unit per floor, linked in a chain](docs/after.svg)
+
+The rings show where each unit's signal comes from. The moving dots show the
+path data takes from the fibre box to the top floor: every hop between units
+is a radio link that the next floor up depends on.
+
+## Before and after
+
+Same line (1000/1000 Mbps fibre), same three ASUS ZenWiFi BT8 units, same
+house. Measured from a laptop on Wi-Fi, December 2026.
+
+| | Before | After |
+|---|---|---|
+| Download, ground floor, one wall from the main unit | 79 Mbps | 580 to 670 Mbps |
+| Response time to the router | 26 ms average | about 3 ms |
+| Mesh units online | 1 of 3 | 3 of 3 |
+| Download, top floor | not usable, unit offline | 390 to 470 Mbps |
+| Phone at the far corner of the ground floor | 56 Mbps | 165 Mbps |
+| Phone, Speedtest app | 65 down, 75 up (evening before the work, spot in the house not noted) | 713 down, 587 up (top floor) |
+| Told when a unit drops | never | phone alert within about two minutes |
+
+The laptop figures are single-connection downloads, which read lower than a
+multi-connection test such as Speedtest. That is why the phone shows more on
+the top floor than the laptop does. Compare like with like: laptop before
+against laptop after, phone against phone.
+
+Not measured: the second floor with a laptop, and the far-corner phone test
+after the second floor unit came online.
+
+## What was wrong
+
+None of it was the line, and none of it was the house. Every fault was a
+setting or a connection, and none was visible from the app's green "all good"
+screen.
+
+1. **The 5 GHz band was locked to 20 MHz.** Strong signal, but every device
+   topped out near 100 Mbps.
+2. **Two units were paired but not connected.** Their lights were on, the app
+   listed them, and they carried no traffic.
+3. **Pairing failed every time.** The wizard climbed to about 20%, fell back to
+   0% and gave up.
+4. **Phones sat on the slow network.** With a separate name per band, phones
+   and laptops rejoin by habit, not by speed.
+5. **A unit chose a bad partner.** After a restart the top floor unit linked
+   straight to the ground floor, two floors down, and stayed there.
+6. **Wall network outlets were plugged into the wrong box,** so a unit cabled
+   upstairs could never have joined.
+
+## What fixed it, in order
+
+1. **Measure first.** A scan from a laptop found faults 1 and 2 in minutes.
+2. **Widen the 5 GHz band** to 20/40/80 MHz. This alone took 79 Mbps to several
+   hundred.
+3. **One Wi-Fi name for all bands,** and the smart-home network limited to
+   2.4 GHz so phones stay off it.
+4. **Pair the units side by side,** from the router's web page only, with the
+   phone app closed. The app and the web page cannot be used together.
+5. **Turn MLO off on the main unit.** On firmware 3.0.0.6.102_58601 a node will
+   not join while MLO is on. ASUS documents this in its support FAQ 1057798.
+   The unit that had failed all morning joined two minutes later.
+6. **Move the units to their floors,** each one standing in the open.
+7. **Pin the top floor unit to the second floor unit** as its preferred
+   partner. Its link went from "OK" at −77 dBm to "Great" at −68 dBm.
+8. **Turn on roaming help** (802.11k/v), so the mesh can point a device to a
+   nearer unit.
+9. **Add a watchdog.** A small script checks every unit once a minute and a
+   server outside the home checks the line. A phone alert goes out when
+   something stays down.
+
+## Tips
+
+**If you are about to spend more money**
+
+- A cable between units beats a more expensive unit. Each wireless hop costs
+  roughly half the speed: here, 650 Mbps at the main unit and 430 two hops up.
+- More units is not better. One per floor, stacked roughly above each other,
+  is the shape that worked.
+- Position is free. In the open, about a metre off the floor, not in a cabinet,
+  not under a table.
+- The box will not set itself up well. Plan an hour of checking after the
+  wizard says it is done.
+
+**If you enjoy doing it yourself**
+
+- Measure before you change anything, and change one thing at a time.
+- Do not trust the progress bar or the app. Read the mesh list and test each
+  unit directly.
+- Learn the lights on your units. Here: solid blue is ready to be added,
+  flashing blue is searching, white is online.
+- A wall outlet only helps if its other end is plugged into your router.
+- After any Wi-Fi setting change the units drop for a minute or two and come
+  back. Wait before concluding something broke.
+- Laptops and TVs hold on to a far unit. Switch their Wi-Fi off and on after
+  moving things.
+- Keep a diary. Half of day two's fixes came from day one's notes.
+
+## One thing that made it worse
+
+To reach some IPv6-only services we turned on an IPv6 tunnel (Hurricane
+Electric). It worked technically, and then HBO Max and Netflix refused to play
+on the TV box. Streaming services read tunnel addresses as a VPN or a foreign
+country. IPv6 is off again until the provider delivers it directly. If your
+streaming breaks right after you enable a tunnel, this is why.
+
+## The health check script
+
+[`scripts/healthcheck.sh`](scripts/healthcheck.sh) runs on a Mac in the room
+you want to judge. It changes nothing. It measures and then says what it found
+in plain words.
+
+```
+./scripts/healthcheck.sh --plan 1000 --expect 3
+```
+
+Output from the top floor of this house:
+
+```
+Home mesh health check, 2026-12-25 07:55
+
+== Connection of this computer ==
+Router: .1   interface: en0
+Wi-Fi: 6 GHz, 160 MHz wide, signal -37 dBm, link rate 2401 Mbps, 802.11be
+
+== Mesh units ==
+  main (.1): answers, 10.122 ms average, 58.137 ms worst, 0.0% lost
+  second-floor (.148): answers, 6.626 ms average, 44.449 ms worst, 0.0% lost
+  top-floor (.193): answers, 9.547 ms average, 65.437 ms worst, 0.0% lost
+  3 unit(s) answering, listed in units.conf. 16 devices seen on the network.
+
+== Steadiness ==
+To the router:   8.163 ms average, 65.468 ms worst, 0.0% lost
+To the internet: 17.742 ms average, 76.829 ms worst, 0.0% lost
+Name lookups through the router: slowest 7 ms, 0 of 3 failed
+
+== Setup ==
+One router between this network and the internet.
+IPv6: not in use.
+
+== Speed from this spot ==
+Download: 348 Mbps best of 3 (lowest 258)   Upload: 407 Mbps
+
+== Findings ==
+CHECK    Download here is 348 Mbps, 34% of the 1000 Mbps you pay for. Normal
+         for a spot served by a wireless mesh unit; a cable between the units
+         is what raises it.
+CHECK    This computer's own Wi-Fi link is fast (2401 Mbps) but the download
+         is much lower. The slow part is behind the nearest unit: its wireless
+         link to the main unit, or the line itself. Run this check again next
+         to the main unit to tell which.
+OK       Wi-Fi signal here is good (-37 dBm).
+OK       3 mesh units are online.
+OK       The connection to the router is steady.
+
+No problems, 2 thing(s) to check.
+```
+
+Limits: it is tested on macOS only. The Linux parts are written but have not
+been run. Without a list of your units it guesses them from the hardware
+address, and that guess missed one of the three units here. `--help` shows how
+to list them.
+
+## How the AI was used
+
+The work was done in a terminal with Claude Code, which could run commands on
+the laptop and operate the router's web page in a browser. The person stayed
+in charge of anything physical and of every password.
+
+What worked well:
+
+- **Measuring instead of guessing.** Each "it feels slow" became a number, and
+  each change was checked with the same test afterwards.
+- **Reading the router page by page** to compare what was set with what was
+  planned.
+- **Finding the vendor's own fix.** The MLO answer came from searching ASUS
+  support for the exact symptom and firmware number.
+- **Writing things down** as the work went, including what was not verified.
+
+Where it was wrong, and how that was caught:
+
+- It recommended the IPv6 tunnel. A TV that would not play caught that.
+- It assumed the units had been carried upstairs when they were still on the
+  table, and reported "nearest unit" results that meant nothing. The person
+  corrected it and the test was redone after placement.
+- An early guess that the fibre box link was limited to 100 Mbps was wrong.
+  The manual and an upload test disproved it.
+
+The pattern that held: the AI is fast at measuring, reading and trying, and a
+person on site is still needed to say what the lights show, move the hardware
+and notice when a result does not match the room.
+
+## Still open
+
+- The in-wall network cables to the second floor give no signal since they
+  were re-plugged. With a cable, the upper floors would be faster.
+- The main unit is one firmware version behind the other two. MLO stays off
+  until the update is offered.
+- The watchdog detects and alerts. It does not repair anything yet.
+- Download on the top floor swings between about 120 and 400 Mbps when a TV
+  there is streaming. The shared wireless link is the suspect, not yet confirmed.

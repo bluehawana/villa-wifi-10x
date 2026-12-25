@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 510" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="After: one working mesh unit on each floor, linked in a chain, data flowing from the fibre box up through the units">
+  <rect width="800" height="510" rx="10" fill="#f7f8fa"/>
+  <text x="60" y="44" font-size="17" font-weight="600" fill="#1e293b">After</text>
+  <text x="60" y="64" font-size="12" fill="#64748b">Each floor has its own unit close by. Data climbs the house one floor at a time.</text>
+  <g fill="#ffffff" stroke="#334155" stroke-width="2">
+    <rect x="60" y="250" width="560" height="210"/>
+    <rect x="60" y="140" width="280" height="110"/>
+  </g>
+  <path d="M46 142 L200 84 L354 142" fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="60" y1="355" x2="620" y2="355" stroke="#334155" stroke-width="2"/>
+  <line x1="60" y1="250" x2="340" y2="250" stroke="#334155" stroke-width="2"/>
+  <g font-size="11" fill="#64748b">
+    <text x="606" y="446" text-anchor="end">living area</text>
+    <text x="606" y="341" text-anchor="end">bedrooms</text>
+    <text x="328" y="240" text-anchor="end">top floor</text>
+    <text x="66" y="454">fibre box</text>
+  </g>
+  <rect x="72" y="418" width="22" height="22" rx="3" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <line x1="94" y1="429" x2="120" y2="408" stroke="#0f766e" stroke-width="3"/>
+  <clipPath id="house"><rect x="61" y="251" width="558" height="208"/><rect x="61" y="141" width="278" height="110"/></clipPath>
+  <circle cx="132" cy="402" r="8" fill="none" stroke="#2563eb" stroke-width="2" opacity="0" clip-path="url(#house)">
+    <animate attributeName="r" values="8;120" dur="4s" begin="0.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.55;0" dur="4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="132" cy="402" r="8" fill="none" stroke="#2563eb" stroke-width="2" opacity="0" clip-path="url(#house)">
+    <animate attributeName="r" values="8;120" dur="4s" begin="2.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.55;0" dur="4s" begin="2.0s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="172" cy="300" r="8" fill="none" stroke="#2563eb" stroke-width="2" opacity="0" clip-path="url(#house)">
+    <animate attributeName="r" values="8;120" dur="4s" begin="0.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.55;0" dur="4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="172" cy="300" r="8" fill="none" stroke="#2563eb" stroke-width="2" opacity="0" clip-path="url(#house)">
+    <animate attributeName="r" values="8;120" dur="4s" begin="2.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.55;0" dur="4s" begin="2.0s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="112" cy="192" r="8" fill="none" stroke="#2563eb" stroke-width="2" opacity="0" clip-path="url(#house)">
+    <animate attributeName="r" values="8;110" dur="4s" begin="0.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.55;0" dur="4s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="112" cy="192" r="8" fill="none" stroke="#2563eb" stroke-width="2" opacity="0" clip-path="url(#house)">
+    <animate attributeName="r" values="8;110" dur="4s" begin="2.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.55;0" dur="4s" begin="2.0s" repeatCount="indefinite"/>
+  </circle>
+  <line x1="132" y1="385" x2="172" y2="317" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5">
+    <animate attributeName="stroke-dashoffset" values="12;0" dur="0.8s" repeatCount="indefinite"/>
+  </line>
+  <line x1="172" y1="283" x2="112" y2="209" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5">
+    <animate attributeName="stroke-dashoffset" values="12;0" dur="0.8s" repeatCount="indefinite"/>
+  </line>
+  <circle r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.0s"/>
+    <animateMotion dur="4.5s" begin="0.0s" repeatCount="indefinite" path="M83 429 L132 402 L172 300 L112 192"/>
+  </circle>
+  <circle r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.5s"/>
+    <animateMotion dur="4.5s" begin="1.5s" repeatCount="indefinite" path="M83 429 L132 402 L172 300 L112 192"/>
+  </circle>
+  <circle r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" opacity="0">
+    <set attributeName="opacity" to="1" begin="3.0s"/>
+    <animateMotion dur="4.5s" begin="3.0s" repeatCount="indefinite" path="M83 429 L132 402 L172 300 L112 192"/>
+  </circle>
+  <g fill="#2563eb">
+    <rect x="120" y="385" width="24" height="34" rx="5"/>
+    <rect x="160" y="283" width="24" height="34" rx="5"/>
+    <rect x="100" y="175" width="24" height="34" rx="5"/>
+  </g>
+  <g fill="#ffffff"><circle cx="132" cy="393" r="3"/><circle cx="172" cy="291" r="3"/><circle cx="112" cy="183" r="3"/></g>
+  <g font-size="13" font-weight="600" fill="#1e293b">
+    <text x="154" y="399">Main unit</text>
+    <text x="194" y="297">Second floor unit</text>
+    <text x="134" y="189">Third floor unit</text>
+  </g>
+  <g font-size="11" fill="#64748b">
+    <text x="154" y="414">ground floor, next to the fibre box</text>
+    <text x="194" y="312">in the open, central on the floor</text>
+    <text x="134" y="204">roughly above the unit below</text>
+  </g>
+  <text x="640" y="180" font-size="13" font-weight="600" fill="#1e293b">Floor 3</text>
+  <text x="640" y="198" font-size="12" fill="#1e293b">390–470 Mbps</text>
+  <text x="640" y="214" font-size="11" fill="#64748b">link: 6 GHz, −68 dBm</text>
+  <text x="640" y="285" font-size="13" font-weight="600" fill="#1e293b">Floor 2</text>
+  <text x="640" y="303" font-size="12" fill="#1e293b">phones switch to</text>
+  <text x="640" y="318" font-size="12" fill="#1e293b">this unit by themselves</text>
+  <text x="640" y="334" font-size="11" fill="#64748b">link: 6 GHz, −55 dBm</text>
+  <text x="640" y="390" font-size="13" font-weight="600" fill="#1e293b">Floor 1</text>
+  <text x="640" y="408" font-size="12" fill="#1e293b">580–670 Mbps</text>
+  <text x="640" y="424" font-size="11" fill="#64748b">cable to the fibre box</text>
+  <line x1="60" y1="496" x2="96" y2="496" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5"/>
+  <text x="104" y="500" font-size="11" fill="#64748b">wireless link between units</text>
+  <line x1="290" y1="496" x2="326" y2="496" stroke="#0f766e" stroke-width="3"/>
+  <text x="334" y="500" font-size="11" fill="#64748b">cable</text>
+  <circle cx="400" cy="496" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="412" y="500" font-size="11" fill="#64748b">data from the internet</text>
+</svg>
